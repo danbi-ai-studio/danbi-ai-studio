@@ -227,7 +227,105 @@ footer{
    <p>Build scenes, plan your shots and create powerful visual narratives.</p>
   </div>
  </div>
+</section><section class="section" id="video-studio">
+ <div class="heading">
+  <small>KEKUATAN KREATIVITAS DANBI</small>
+  <h2>Studio <span class="gradient">Video AI</span></h2>
+  <p>Ubah ide dan imajinasimu menjadi prompt video sinematik profesional.</p>
+ </div>
+
+ <div style="max-width:750px;margin:auto;padding:30px;background:linear-gradient(145deg,#172b4be8,#11132cee);border:1px solid #668eff55;border-radius:18px;box-shadow:0 15px 45px #246dca25">
+
+  <label for="danbiVideoIdea" style="display:block;margin-bottom:12px;color:#8dcaff">CERITAKAN ADEGAN VIDEOMU</label>
+
+  <textarea id="danbiVideoIdea" placeholder="Contoh: Seorang pria berjalan sendirian di jalan kota saat hujan malam..." style="width:100%;min-height:120px;padding:16px;background:#080f23;color:white;border:1px solid #668eff66;border-radius:10px;font-size:14px;resize:vertical;font-family:Arial"></textarea>
+
+  <label for="danbiVideoStyle" style="display:block;margin:20px 0 10px;color:#8dcaff">PILIH GAYA VIDEO</label>
+
+  <select id="danbiVideoStyle" style="width:100%;padding:14px;background:#080f23;color:white;border:1px solid #668eff66;border-radius:10px">
+   <option value="Video sinematik realistis">Sinematik Realistis</option>
+   <option value="Video sangat realistis seperti film nyata">Sangat Realistis</option>
+   <option value="Video fantasi epik">Fantasi Epik</option>
+   <option value="Video animasi tiga dimensi">Animasi 3D</option>
+   <option value="Video bergaya anime">Anime</option>
+  </select>
+
+  <label for="danbiCamera" style="display:block;margin:20px 0 10px;color:#8dcaff">GERAKAN KAMERA</label>
+
+  <select id="danbiCamera" style="width:100%;padding:14px;background:#080f23;color:white;border:1px solid #668eff66;border-radius:10px">
+   <option value="Kamera bergerak perlahan mendekati subjek">Mendekat perlahan</option>
+   <option value="Kamera mengikuti gerakan subjek">Mengikuti subjek</option>
+   <option value="Kamera bergerak menyamping dengan halus">Gerakan menyamping</option>
+   <option value="Kamera berputar mengelilingi subjek">Berputar mengelilingi subjek</option>
+   <option value="Kamera diam dengan komposisi sinematik">Kamera diam</option>
+  </select>
+
+  <label for="danbiDuration" style="display:block;margin:20px 0 10px;color:#8dcaff">DURASI VIDEO</label>
+
+  <select id="danbiDuration" style="width:100%;padding:14px;background:#080f23;color:white;border:1px solid #668eff66;border-radius:10px">
+   <option value="5 detik">5 detik</option>
+   <option value="10 detik">10 detik</option>
+   <option value="15 detik">15 detik</option>
+   <option value="30 detik">30 detik</option>
+  </select>
+
+  <button onclick="danbiGenerateVideo()" style="width:100%;margin-top:25px;padding:15px;border:0;border-radius:10px;background:linear-gradient(90deg,#287cff,#8b5cf6);color:white;font-weight:bold;cursor:pointer">
+   ✦ BUAT PROMPT VIDEO
+  </button>
+
+  <div id="danbiVideoResultBox" style="display:none;margin-top:25px">
+   <label style="display:block;margin-bottom:10px;color:#8dcaff">HASIL PROMPT VIDEO DANBI</label>
+   <textarea id="danbiVideoResult" readonly style="width:100%;min-height:220px;padding:16px;background:#080f23;color:white;border:1px solid #668eff66;border-radius:10px;font-size:14px;resize:vertical;font-family:Arial"></textarea>
+
+   <button onclick="danbiCopyVideo()" style="margin-top:12px;padding:12px 20px;border:1px solid #668eff;color:white;background:#172b4b;border-radius:8px;cursor:pointer">
+    Salin Prompt Video
+   </button>
+   <p id="danbiVideoCopyMessage" style="color:#8dcaff"></p>
+  </div>
+ </div>
 </section>
+
+<script>
+function danbiGenerateVideo(){
+ const idea=document.getElementById("danbiVideoIdea").value.trim();
+ const style=document.getElementById("danbiVideoStyle").value;
+ const camera=document.getElementById("danbiCamera").value;
+ const duration=document.getElementById("danbiDuration").value;
+
+ if(!idea){
+  alert("Silakan tuliskan ide adegan videomu terlebih dahulu.");
+  return;
+ }
+
+ const prompt =
+ style + ". " + idea +
+ ". " + camera +
+ ". Durasi " + duration +
+ ". Gerakan karakter dan objek terlihat alami dan konsisten, pencahayaan sinematik profesional, detail lingkungan realistis, kedalaman ruang yang indah, komposisi kamera profesional, gerakan halus, bayangan alami, warna sinematik berkualitas tinggi, detail tajam, hasil akhir seperti produksi film profesional.";
+
+ document.getElementById("danbiVideoResult").value=prompt;
+ document.getElementById("danbiVideoResultBox").style.display="block";
+ document.getElementById("danbiVideoCopyMessage").textContent="";
+}
+
+function danbiCopyVideo(){
+ const result=document.getElementById("danbiVideoResult");
+ result.select();
+ result.setSelectionRange(0,99999);
+
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(result.value).then(()=>{
+   document.getElementById("danbiVideoCopyMessage").textContent="Prompt berhasil disalin!";
+  }).catch(()=>{
+   document.getElementById("danbiVideoCopyMessage").textContent="Silakan salin prompt secara manual.";
+  });
+ }else{
+  const copied=document.execCommand("copy");
+  document.getElementById("danbiVideoCopyMessage").textContent=
+   copied ? "Prompt berhasil disalin!" : "Silakan salin prompt secara manual.";
+ }
+}
+</script>
 <section class="section" id="image-studio">
  <div class="heading">
   <small>KEKUATAN KREATIVITAS DANBI</small>
