@@ -228,7 +228,82 @@ footer{
   </div>
  </div>
 </section>
+<section class="section" id="image-studio">
+ <div class="heading">
+  <small>POWERED BY DANBI CREATIVITY</small>
+  <h2>AI Image <span class="gradient">Studio</span></h2>
+  <p>Turn your imagination into professional image prompts.</p>
+ </div>
 
+ <div style="max-width:750px;margin:auto;padding:30px;background:linear-gradient(145deg,#172b4be8,#11132cee);border:1px solid #668eff55;border-radius:18px;box-shadow:0 15px 45px #246dca25">
+
+  <label for="danbiIdea" style="display:block;margin-bottom:12px;color:#8dcaff">DESCRIBE YOUR IDEA</label>
+
+  <textarea id="danbiIdea" placeholder="Contoh: Seorang wanita berdiri di tengah kota futuristik saat hujan malam..." style="width:100%;min-height:120px;padding:16px;background:#080f23;color:white;border:1px solid #668eff66;border-radius:10px;font-size:14px;resize:vertical;font-family:Arial"></textarea>
+
+  <label for="danbiStyle" style="display:block;margin:20px 0 10px;color:#8dcaff">CHOOSE IMAGE STYLE</label>
+
+  <select id="danbiStyle" style="width:100%;padding:14px;background:#080f23;color:white;border:1px solid #668eff66;border-radius:10px">
+   <option value="Photorealistic cinematic photography">Realistic Cinematic</option>
+   <option value="Ultra realistic professional photography">Ultra Realistic</option>
+   <option value="Fantasy digital art">Fantasy Art</option>
+   <option value="Anime illustration">Anime</option>
+   <option value="High quality 3D render">3D Render</option>
+   <option value="Luxury fashion editorial photography">Luxury Fashion</option>
+  </select>
+
+  <button onclick="danbiGenerate()" style="width:100%;margin-top:22px;padding:16px;border:0;border-radius:10px;background:linear-gradient(110deg,#187fe9,#8150e8);color:white;font-weight:bold;font-size:14px;cursor:pointer;box-shadow:0 0 25px #287eff55">
+   ✦ GENERATE PROMPT
+  </button>
+
+  <div id="danbiResultBox" style="display:none;margin-top:25px">
+   <label style="display:block;color:#8dcaff;margin-bottom:12px">YOUR DANBI IMAGE PROMPT</label>
+   <textarea id="danbiResult" readonly style="width:100%;min-height:180px;padding:16px;background:#080f23;color:#dce8ff;border:1px solid #668eff66;border-radius:10px;font-size:14px;line-height:1.7;font-family:Arial"></textarea>
+   <button onclick="danbiCopy()" style="margin-top:12px;padding:12px 20px;background:#253b68;color:white;border:1px solid #668eff66;border-radius:8px;cursor:pointer">
+    Copy Prompt
+   </button>
+   <p id="danbiCopyMessage" style="color:#8dcaff;margin-top:10px;font-size:12px"></p>
+  </div>
+ </div>
+</section>
+
+<script>
+function danbiGenerate(){
+ const idea=document.getElementById("danbiIdea").value.trim();
+ const style=document.getElementById("danbiStyle").value;
+
+ if(!idea){
+  alert("Silakan tulis ide gambar terlebih dahulu.");
+  return;
+ }
+
+ const prompt =
+ style + ", " + idea +
+ ", professional composition, cinematic lighting, highly detailed, realistic textures, beautiful color grading, sharp focus, masterpiece, 8K quality.";
+
+ document.getElementById("danbiResult").value=prompt;
+ document.getElementById("danbiResultBox").style.display="block";
+ document.getElementById("danbiCopyMessage").textContent="";
+}
+
+function danbiCopy(){
+ const result=document.getElementById("danbiResult");
+ result.select();
+ result.setSelectionRange(0,99999);
+
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(result.value).then(()=>{
+   document.getElementById("danbiCopyMessage").textContent="Prompt berhasil disalin!";
+  }).catch(()=>{
+   document.getElementById("danbiCopyMessage").textContent="Silakan salin prompt secara manual.";
+  });
+ }else{
+  const copied=document.execCommand("copy");
+  document.getElementById("danbiCopyMessage").textContent=
+   copied ? "Prompt berhasil disalin!" : "Silakan salin prompt secara manual.";
+ }
+}
+</script>
 <section class="about" id="about">
  <h2>Beyond <span class="gradient">Imagination.</span></h2>
  <p>DANBI AI STUDIO is a creative universe designed to turn imagination into visual experiences. Imagine it. Create it. Bring it to life.</p>
