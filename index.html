@@ -3,425 +3,151 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070d20">
 <title>DANBI AI STUDIO</title>
-
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- background:#050918;
- color:#fff;
- font-family:Arial,sans-serif;
- overflow-x:hidden;
-}
-body:before{
- content:"";
- position:fixed;
- inset:0;
- z-index:-2;
- background:
- radial-gradient(ellipse at 15% 20%,#173e7950,transparent 42%),
- radial-gradient(ellipse at 85% 40%,#542b8750,transparent 42%),
- linear-gradient(135deg,#050918,#0b1530 55%,#100b26);
-}
-nav{
- display:flex;justify-content:space-between;align-items:center;
- padding:18px 7%;
- border-bottom:1px solid #739aff30;
- background:#070d20e8;
- position:sticky;top:0;z-index:10;
- backdrop-filter:blur(18px);
-}
-.brand{display:flex;align-items:center;gap:12px}
-.brand img{
- width:58px;height:58px;object-fit:contain;
- border-radius:10px;
- filter:drop-shadow(0 0 12px #398cff80);
-}
-.brand h2{font-size:19px;letter-spacing:3px}
-.brand small{
- display:block;color:#65baff;font-size:10px;
- letter-spacing:4px;margin-top:5px
-}
-nav a{color:#c8d8ff;text-decoration:none;font-size:13px}
-.navlinks{display:flex;gap:25px}
-.hero{
- min-height:680px;
- padding:70px 8%;
- display:grid;grid-template-columns:1.1fr .9fr;
- align-items:center;gap:30px;
- position:relative;
-}
-.hero-text{position:relative;z-index:2}
-.tag{
- color:#85c8ff;letter-spacing:4px;font-size:11px;
- border:1px solid #4e9dff60;
- padding:10px 15px;border-radius:30px;
- display:inline-block;margin-bottom:28px;
-}
-.hero h1{
- font-size:clamp(42px,6vw,76px);
- line-height:1.08;letter-spacing:-3px;
- margin-bottom:22px;
-}
-.gradient{
- background:linear-gradient(100deg,#65caff,#8a91ff,#d5a5ff);
- -webkit-background-clip:text;
- background-clip:text;color:transparent;
-}
-.hero p{color:#b1c1df;line-height:1.9;max-width:510px}
-.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
-.btn{
- display:inline-block;padding:14px 23px;border-radius:9px;
- text-decoration:none;font-size:13px;font-weight:bold;
- color:white;background:linear-gradient(110deg,#187fe9,#8150e8);
- box-shadow:0 0 28px #287eff55;
-}
-.btn2{
- padding:14px 23px;border:1px solid #7086b7;
- border-radius:9px;color:white;text-decoration:none;font-size:13px;
-}
-.hero-art{
- display:flex;justify-content:center;align-items:center;
- position:relative;min-height:420px;
-}
-.orbit{
- width:340px;height:340px;border-radius:50%;
- border:1px solid #56aaff55;
- position:absolute;
- box-shadow:0 0 55px #277dff30,inset 0 0 55px #7952d525;
- animation:spin 22s linear infinite;
-}
-.orbit:before{
- content:"";position:absolute;inset:25px;
- border:1px solid #b07aff60;border-radius:50%;
- transform:rotateX(65deg) rotateY(20deg) scale(1.25);
-}
-.orbit:after{
- content:"";position:absolute;inset:55px;
- border:1px solid #64baff55;border-radius:50%;
- transform:rotateX(65deg) rotateY(-25deg) scale(1.4);
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-.logo-large{
- width:min(340px,85%);
- position:relative;z-index:2;
- border-radius:20px;
- filter:drop-shadow(0 0 35px #398bff75);
- animation:glow 4s ease-in-out infinite;
-}
-@keyframes glow{
- 0%,100%{filter:drop-shadow(0 0 22px #398bff65)}
- 50%{filter:drop-shadow(0 0 45px #9364ff90)}
-}
-.section{padding:85px 8%}
-.heading{text-align:center;margin-bottom:45px}
-.heading small{color:#72baff;letter-spacing:4px;font-size:11px}
-.heading h2{font-size:36px;margin:15px 0}
-.heading p{color:#aebbd6;line-height:1.7}
-.cards{
- display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
-}
-.card{
- padding:32px 26px;min-height:255px;
- border:1px solid #668eff35;border-radius:17px;
- background:linear-gradient(145deg,#172b4bc9,#11132cdd);
- transition:.3s;
- box-shadow:inset 0 1px #ffffff12;
-}
-.card:hover{
- transform:translateY(-8px);
- border-color:#6cafff;
- box-shadow:0 15px 45px #246dca30;
-}
-.icon{
- font-size:28px;margin-bottom:25px;
- color:#8dcaff;text-shadow:0 0 20px #398bff;
-}
-.card h3{margin-bottom:14px;font-size:20px}
-.card p{color:#aebbd6;line-height:1.8;font-size:13px}
-.about{
- text-align:center;padding:75px 10%;
- background:linear-gradient(100deg,#10284c99,#24144099);
- border-top:1px solid #ffffff15;
- border-bottom:1px solid #ffffff15;
-}
-.about h2{font-size:32px;margin-bottom:20px}
-.about p{max-width:680px;margin:auto;color:#b6c4df;line-height:1.9}
-.music{text-align:center;padding:70px 20px}
-.music p{color:#aebbd6;margin:12px 0 25px}
-audio{width:min(420px,95%)}
-footer{
- padding:28px 8%;display:flex;justify-content:space-between;
- flex-wrap:wrap;gap:15px;color:#8496bd;
- font-size:11px;border-top:1px solid #ffffff18;
-}
-@media(max-width:800px){
- .hero{grid-template-columns:1fr;text-align:center;padding-top:65px}
- .hero p{margin:auto}
- .actions{justify-content:center}
- .hero-art{min-height:350px}
- .orbit{width:280px;height:280px}
- .cards{grid-template-columns:1fr}
- .navlinks{display:none}
- .hero h1{letter-spacing:-2px}
-}
+:root{--bg:#050918;--panel:#101d38;--panel2:#12152e;--line:#668eff55;--blue:#65caff;--purple:#a58bff;--muted:#afbdd8;--white:#f5f8ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 12% 15%,#173e7950,transparent 42%),radial-gradient(ellipse at 88% 38%,#542b8750,transparent 42%),linear-gradient(135deg,#050918,#0b1530 55%,#100b26)}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 6%;background:#070d20ed;border-bottom:1px solid #739aff30;backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0}
+.brand img{width:48px;height:48px;object-fit:contain;border-radius:9px;filter:drop-shadow(0 0 10px #398cff80)}
+.brand h2{font-size:17px;letter-spacing:3px}.brand small{display:block;color:var(--blue);font-size:9px;letter-spacing:3px;margin-top:4px}
+.navlinks{display:flex;gap:20px;align-items:center}.navlinks a{text-decoration:none;color:#c8d8ff;font-size:12px}.navlinks a:hover{color:var(--blue)}
+.btn,.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 19px;border-radius:9px;text-decoration:none;font-size:13px;font-weight:bold;cursor:pointer}
+.btn{border:0;color:white;background:linear-gradient(110deg,#187fe9,#8150e8);box-shadow:0 0 25px #287eff45}
+.btn2{border:1px solid #7086b7;color:white;background:#101a33}
+.hero{min-height:610px;padding:75px 8%;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:28px}
+.tag,.eyebrow{display:inline-block;color:#85c8ff;letter-spacing:3px;font-size:10px}
+.tag{border:1px solid #4e9dff60;padding:10px 14px;border-radius:30px;margin-bottom:25px}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.08;letter-spacing:-2.5px;margin-bottom:20px}
+.gradient{background:linear-gradient(100deg,#65caff,#9296ff,#d5a5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p,.section-intro{color:var(--muted);line-height:1.85;max-width:540px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.hero-art{display:flex;justify-content:center;align-items:center;position:relative;min-height:360px}
+.orbit{width:min(330px,80vw);aspect-ratio:1;border:1px solid #56aaff55;border-radius:50%;position:absolute;box-shadow:0 0 55px #277dff30,inset 0 0 55px #7952d525;animation:spin 22s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;inset:24px;border:1px solid #b07aff60;border-radius:50%;transform:rotateX(65deg) rotateY(20deg) scale(1.25)}
+.orbit:after{inset:55px;border-color:#64baff55;transform:rotateX(65deg) rotateY(-25deg) scale(1.4)}
+.logo-large{width:min(300px,72%);position:relative;z-index:2;border-radius:18px;filter:drop-shadow(0 0 30px #398bff75);animation:glow 4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes glow{50%{filter:drop-shadow(0 0 42px #9364ff90)}}
+.section{padding:76px 8%}.heading{text-align:center;margin:0 auto 35px}.heading h2{font-size:clamp(27px,4vw,36px);margin:12px 0}.heading p{color:var(--muted);line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card,.panel{border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#172b4be8,#11132cee);box-shadow:inset 0 1px #ffffff12}
+.card{padding:27px 23px;min-height:220px;transition:.25s}.card:hover{transform:translateY(-5px);border-color:#6cafff;box-shadow:0 15px 40px #246dca30}
+.icon{font-size:27px;color:#8dcaff;text-shadow:0 0 18px #398bff;margin-bottom:20px}.card h3{font-size:19px;margin-bottom:10px}.card p{color:var(--muted);font-size:13px;line-height:1.8}.card a{display:inline-block;margin-top:17px;color:#8dcaff;font-size:12px;text-decoration:none}
+.brain{max-width:900px;margin:auto;padding:clamp(20px,4vw,34px)}.brain label,.studio-box label{display:block;color:#8dcaff;font-size:12px;letter-spacing:1px;margin:18px 0 9px}
+textarea,select{width:100%;padding:14px;background:#080f23;color:white;border:1px solid #668eff66;border-radius:10px;font:14px Arial;line-height:1.6}
+textarea{min-height:115px;resize:vertical}select{min-height:46px}
+textarea:focus,select:focus{outline:2px solid #448dff88;border-color:#65caff}
+.button-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}.result{margin-top:22px;padding:18px;border:1px solid #668eff55;border-radius:12px;background:#080f23;display:none}.result h3{color:#8dcaff;font-size:13px;margin-bottom:12px}.result textarea{min-height:180px}
+.hint{font-size:11px;color:#91a4c8;line-height:1.7;margin-top:12px}
+.about{text-align:center;padding:70px 10%;background:linear-gradient(100deg,#10284c99,#24144099);border-top:1px solid #ffffff15;border-bottom:1px solid #ffffff15}
+.about h2{font-size:30px;margin-bottom:17px}.about p{max-width:700px;margin:auto;color:#b6c4df;line-height:1.9}
+.music{text-align:center;padding:65px 20px}.music p{color:var(--muted);margin:12px 0 24px}audio{width:min(420px,95%)}
+footer{padding:25px 8%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:#8496bd;font-size:11px;border-top:1px solid #ffffff18}
+@media(max-width:850px){.hero{grid-template-columns:1fr;text-align:center;padding-top:58px}.hero p{margin:auto}.actions{justify-content:center}.hero-art{min-height:320px}.cards{grid-template-columns:1fr 1fr}.navlinks{gap:12px}}
+@media(max-width:580px){nav{padding:10px 4%;flex-wrap:wrap}.brand img{width:40px;height:40px}.brand h2{font-size:15px}.navlinks{order:3;width:100%;justify-content:space-between;gap:8px;padding:7px 0 2px}.navlinks a{font-size:11px}.nav-cta{padding:10px 12px;font-size:11px}.hero{min-height:auto;padding:55px 6% 35px}.hero-art{min-height:280px}.section{padding:58px 6%}.cards{grid-template-columns:1fr}.about{padding:55px 7%}footer{padding:22px 6%}}
 </style>
 </head>
-
 <body>
 <nav>
- <div class="brand">
-  <img src="danbi-logo.jpeg" alt="DANBI">
-  <div><h2>DANBI</h2><small>AI STUDIO</small></div>
- </div>
- <div class="navlinks">
-  <a href="#home">Home</a>
-  <a href="#studio">Studio</a>
-  <a href="#about">About</a>
-  <a href="#music">Music</a>
- </div>
- <a class="btn" href="#studio">Explore ↗</a>
+ <a class="brand" href="#home"><img src="danbi-logo.jpeg" alt="Logo DANBI"><span><h2>DANBI</h2><small>AI STUDIO</small></span></a>
+ <div class="navlinks"><a href="#home">Beranda</a><a href="#brain">Creative Brain</a><a href="#studio">Studio</a><a href="#music">Musik</a></div>
+ <a class="btn nav-cta" href="#brain">Mulai berkarya ↗</a>
 </nav>
 
 <section class="hero" id="home">
- <div class="hero-text">
-  <span class="tag">✦ THE CREATIVE AI UNIVERSE</span>
-  <h1>Create Beyond<br><span class="gradient">Imagination.</span></h1>
-  <p>
-   Welcome to DANBI AI STUDIO. Where imagination,
-   technology and creativity become extraordinary
-   visual experiences.
-  </p>
-  <div class="actions">
-   <a class="btn" href="#studio">Explore Studio →</a>
-   <a class="btn2" href="#about">Discover DANBI</a>
-  </div>
+ <div>
+  <span class="tag">✦ RUANG KREATIF BERBASIS AI</span>
+  <h1>Wujudkan Ide<br><span class="gradient">Tanpa Batas.</span></h1>
+  <p>DANBI AI STUDIO adalah ruang untuk mengembangkan ide menjadi konsep visual, cerita, dan karya sinematik. Mulai dari satu gagasan sederhana.</p>
+  <div class="actions"><a class="btn" href="#brain">Mulai dari Ide →</a><a class="btn2" href="#studio">Jelajahi Studio</a></div>
  </div>
- <div class="hero-art">
-  <div class="orbit"></div>
-  <img class="logo-large" src="danbi-logo.jpeg" alt="DANBI AI STUDIO Logo">
+ <div class="hero-art"><div class="orbit"></div><img class="logo-large" src="danbi-logo.jpeg" alt="Identitas visual DANBI AI STUDIO"></div>
+</section>
+
+<section class="section" id="brain">
+ <div class="heading"><span class="eyebrow">PUSAT KREATIVITAS DANBI</span><h2>DANBI <span class="gradient">Creative Brain</span></h2><p>Satu ide menjadi titik awal untuk menyusun konsep proyekmu.</p></div>
+ <div class="panel brain">
+  <label for="brainIdea">APA IDE CERITAMU?</label>
+  <textarea id="brainIdea" placeholder="Contoh: Buat film pendek tentang seorang ayah yang berjuang demi masa depan anaknya."></textarea>
+  <div class="button-row"><button class="btn" id="brainCreate" type="button">Susun konsep awal ✦</button><button class="btn2" id="brainClear" type="button">Bersihkan</button></div>
+  <div class="result" id="brainResult" aria-live="polite"><h3>RANGKA KONSEP PROYEK</h3><textarea id="brainOutput" readonly></textarea><div class="button-row"><button class="btn2" id="brainCopy" type="button">Salin konsep</button></div></div>
+  <p class="hint">Catatan: versi awal ini menyusun kerangka berdasarkan templat lokal di browser, belum terhubung ke model AI. Nantinya Creative Brain akan dikembangkan menjadi pusat proyek yang menghubungkan cerita, karakter, storyboard, musik, dan prompt.</p>
  </div>
 </section>
 
 <section class="section" id="studio">
- <div class="heading">
-  <small>YOUR CREATIVE DESTINATION</small>
-  <h2>Explore <span class="gradient">DANBI Studio</span></h2>
-  <p>One universe. Endless creative possibilities.</p>
- </div>
+ <div class="heading"><span class="eyebrow">ALAT KREATIF</span><h2>Jelajahi <span class="gradient">Studio DANBI</span></h2><p>Pilih alat yang ingin kamu gunakan.</p></div>
  <div class="cards">
-  <div class="card">
-   <div class="icon">✧</div>
-   <h3>AI Image Studio</h3>
-   <p>Create stunning visual concepts and transform your ideas into extraordinary AI images.</p>
-  </div>
-  <div class="card">
-   <div class="icon">▶</div>
-   <h3>AI Video Studio</h3>
-   <p>Bring imagination to life with cinematic video concepts and visual storytelling.</p>
-  </div>
-  <div class="card">
-   <div class="icon">▦</div>
-   <h3>Creative Storyboard</h3>
-   <p>Build scenes, plan your shots and create powerful visual narratives.</p>
-  </div>
- </div>
-</section><section class="section" id="video-studio">
- <div class="heading">
-  <small>KEKUATAN KREATIVITAS DANBI</small>
-  <h2>Studio <span class="gradient">Video AI</span></h2>
-  <p>Ubah ide dan imajinasimu menjadi prompt video sinematik profesional.</p>
- </div>
-
- <div style="max-width:750px;margin:auto;padding:30px;background:linear-gradient(145deg,#172b4be8,#11132cee);border:1px solid #668eff55;border-radius:18px;box-shadow:0 15px 45px #246dca25">
-
-  <label for="danbiVideoIdea" style="display:block;margin-bottom:12px;color:#8dcaff">CERITAKAN ADEGAN VIDEOMU</label>
-
-  <textarea id="danbiVideoIdea" placeholder="Contoh: Seorang pria berjalan sendirian di jalan kota saat hujan malam..." style="width:100%;min-height:120px;padding:16px;background:#080f23;color:white;border:1px solid #668eff66;border-radius:10px;font-size:14px;resize:vertical;font-family:Arial"></textarea>
-
-  <label for="danbiVideoStyle" style="display:block;margin:20px 0 10px;color:#8dcaff">PILIH GAYA VIDEO</label>
-
-  <select id="danbiVideoStyle" style="width:100%;padding:14px;background:#080f23;color:white;border:1px solid #668eff66;border-radius:10px">
-   <option value="Video sinematik realistis">Sinematik Realistis</option>
-   <option value="Video sangat realistis seperti film nyata">Sangat Realistis</option>
-   <option value="Video fantasi epik">Fantasi Epik</option>
-   <option value="Video animasi tiga dimensi">Animasi 3D</option>
-   <option value="Video bergaya anime">Anime</option>
-  </select>
-
-  <label for="danbiCamera" style="display:block;margin:20px 0 10px;color:#8dcaff">GERAKAN KAMERA</label>
-
-  <select id="danbiCamera" style="width:100%;padding:14px;background:#080f23;color:white;border:1px solid #668eff66;border-radius:10px">
-   <option value="Kamera bergerak perlahan mendekati subjek">Mendekat perlahan</option>
-   <option value="Kamera mengikuti gerakan subjek">Mengikuti subjek</option>
-   <option value="Kamera bergerak menyamping dengan halus">Gerakan menyamping</option>
-   <option value="Kamera berputar mengelilingi subjek">Berputar mengelilingi subjek</option>
-   <option value="Kamera diam dengan komposisi sinematik">Kamera diam</option>
-  </select>
-
-  <label for="danbiDuration" style="display:block;margin:20px 0 10px;color:#8dcaff">DURASI VIDEO</label>
-
-  <select id="danbiDuration" style="width:100%;padding:14px;background:#080f23;color:white;border:1px solid #668eff66;border-radius:10px">
-   <option value="5 detik">5 detik</option>
-   <option value="10 detik">10 detik</option>
-   <option value="15 detik">15 detik</option>
-   <option value="30 detik">30 detik</option>
-  </select>
-
-  <button onclick="danbiGenerateVideo()" style="width:100%;margin-top:25px;padding:15px;border:0;border-radius:10px;background:linear-gradient(90deg,#287cff,#8b5cf6);color:white;font-weight:bold;cursor:pointer">
-   ✦ BUAT PROMPT VIDEO
-  </button>
-
-  <div id="danbiVideoResultBox" style="display:none;margin-top:25px">
-   <label style="display:block;margin-bottom:10px;color:#8dcaff">HASIL PROMPT VIDEO DANBI</label>
-   <textarea id="danbiVideoResult" readonly style="width:100%;min-height:220px;padding:16px;background:#080f23;color:white;border:1px solid #668eff66;border-radius:10px;font-size:14px;resize:vertical;font-family:Arial"></textarea>
-
-   <button onclick="danbiCopyVideo()" style="margin-top:12px;padding:12px 20px;border:1px solid #668eff;color:white;background:#172b4b;border-radius:8px;cursor:pointer">
-    Salin Prompt Video
-   </button>
-   <p id="danbiVideoCopyMessage" style="color:#8dcaff"></p>
-  </div>
+  <article class="card"><div class="icon">✧</div><h3>Studio Gambar AI</h3><p>Susun prompt gambar dengan gaya visual dan arahan sinematik.</p><a href="#image-studio">Buka Studio Gambar →</a></article>
+  <article class="card"><div class="icon">▶</div><h3>Studio Video AI</h3><p>Rancang prompt video dengan pilihan gaya, kamera, dan durasi.</p><a href="#video-studio">Buka Studio Video →</a></article>
+  <article class="card"><div class="icon">▦</div><h3>Storyboard</h3><p>Ruang storyboard lengkap akan dibangun pada tahap berikutnya dan dihubungkan ke Creative Brain.</p><a href="#brain">Mulai dari Creative Brain →</a></article>
  </div>
 </section>
 
-<script>
-function danbiGenerateVideo(){
- const idea=document.getElementById("danbiVideoIdea").value.trim();
- const style=document.getElementById("danbiVideoStyle").value;
- const camera=document.getElementById("danbiCamera").value;
- const duration=document.getElementById("danbiDuration").value;
-
- if(!idea){
-  alert("Silakan tuliskan ide adegan videomu terlebih dahulu.");
-  return;
- }
-
- const prompt =
- style + ". " + idea +
- ". " + camera +
- ". Durasi " + duration +
- ". Gerakan karakter dan objek terlihat alami dan konsisten, pencahayaan sinematik profesional, detail lingkungan realistis, kedalaman ruang yang indah, komposisi kamera profesional, gerakan halus, bayangan alami, warna sinematik berkualitas tinggi, detail tajam, hasil akhir seperti produksi film profesional.";
-
- document.getElementById("danbiVideoResult").value=prompt;
- document.getElementById("danbiVideoResultBox").style.display="block";
- document.getElementById("danbiVideoCopyMessage").textContent="";
-}
-
-function danbiCopyVideo(){
- const result=document.getElementById("danbiVideoResult");
- result.select();
- result.setSelectionRange(0,99999);
-
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(result.value).then(()=>{
-   document.getElementById("danbiVideoCopyMessage").textContent="Prompt berhasil disalin!";
-  }).catch(()=>{
-   document.getElementById("danbiVideoCopyMessage").textContent="Silakan salin prompt secara manual.";
-  });
- }else{
-  const copied=document.execCommand("copy");
-  document.getElementById("danbiVideoCopyMessage").textContent=
-   copied ? "Prompt berhasil disalin!" : "Silakan salin prompt secara manual.";
- }
-}
-</script>
 <section class="section" id="image-studio">
- <div class="heading">
-  <small>KEKUATAN KREATIVITAS DANBI</small>
-  <h2>Studio <span class="gradient">Gambar AI</span></h2>
-  <p>Ubah imajinasimu menjadi prompt gambar profesional.</p>
- </div>
-
- <div style="max-width:750px;margin:auto;padding:30px;background:linear-gradient(145deg,#172b4be8,#11132cee);border:1px solid #668eff55;border-radius:18px;box-shadow:0 15px 45px #246dca25">
-
-  <label for="danbiIdea" style="display:block;margin-bottom:12px;color:#8dcaff">CERITAKAN IDE GAMBARMU</label>
-
-  <textarea id="danbiIdea" placeholder="Contoh: Seorang wanita berdiri di tengah kota futuristik saat hujan malam..." style="width:100%;min-height:120px;padding:16px;background:#080f23;color:white;border:1px solid #668eff66;border-radius:10px;font-size:14px;resize:vertical;font-family:Arial"></textarea>
-
-  <label for="danbiStyle" style="display:block;margin:20px 0 10px;color:#8dcaff">PILIH GAYA GAMBAR</label>
-
-  <select id="danbiStyle" style="width:100%;padding:14px;background:#080f23;color:white;border:1px solid #668eff66;border-radius:10px">
-   <option value="Fotografi sinematik realistis">Realistis Sinematik</option>
-   <option value="Fotografi profesional sangat realistis">Sangat Realistis</option>
-   <option value="Seni digital fantasi">Seni Fantasi</option>
-   <option value="Ilustrasi anime berkualitas tinggi">Anime</option>
-   <option value="Visual tiga dimensi berkualitas tinggi">Animasi 3D</option>
-   <option value="Fotografi editorial busana mewah">Busana Mewah</option>
-  </select>
-
-  <button onclick="danbiGenerate()" style="width:100%;margin-top:22px;padding:16px;border:0;border-radius:10px;background:linear-gradient(110deg,#187fe9,#8150e8);color:white;font-weight:bold;font-size:14px;cursor:pointer;box-shadow:0 0 25px #287eff55">
-   ✦ BUAT PROMPT
-  </button>
-
-  <div id="danbiResultBox" style="display:none;margin-top:25px">
-   <label style="display:block;color:#8dcaff;margin-bottom:12px">HASIL PROMPT GAMBAR DANBI</label>
-   <textarea id="danbiResult" readonly style="width:100%;min-height:220px;padding:16px;background:#080f23;color:#dce8ff;border:1px solid #668eff66;border-radius:10px;font-size:14px;line-height:1.8;font-family:Arial"></textarea>
-   <button onclick="danbiCopy()" style="margin-top:12px;padding:12px 20px;background:#253b68;color:white;border:1px solid #668eff66;border-radius:8px;cursor:pointer">
-    Salin Prompt
-   </button>
-   <p id="danbiCopyMessage" style="color:#8dcaff;margin-top:10px;font-size:12px"></p>
-  </div>
+ <div class="heading"><span class="eyebrow">VISUAL DEVELOPMENT</span><h2>Studio <span class="gradient">Gambar AI</span></h2><p>Ubah gagasanmu menjadi prompt gambar yang lebih terarah.</p></div>
+ <div class="panel studio-box brain">
+  <label for="danbiIdea">CERITAKAN IDE GAMBARMU</label><textarea id="danbiIdea" placeholder="Contoh: Seorang wanita berdiri di tengah kota futuristik saat hujan malam..."></textarea>
+  <label for="danbiStyle">GAYA VISUAL</label><select id="danbiStyle"><option value="Fotografi sinematik realistis">Realistis sinematik</option><option value="Fotografi profesional sangat realistis">Sangat realistis</option><option value="Seni digital fantasi">Seni fantasi</option><option value="Ilustrasi anime berkualitas tinggi">Anime</option><option value="Visual tiga dimensi berkualitas tinggi">Animasi 3D</option><option value="Fotografi editorial busana mewah">Busana mewah</option></select>
+  <button class="btn" id="imageCreate" type="button" style="width:100%;margin-top:20px">Buat prompt gambar ✦</button>
+  <div class="result" id="danbiResultBox"><h3>HASIL PROMPT GAMBAR</h3><textarea id="danbiResult" readonly></textarea><button class="btn2" id="imageCopy" type="button" style="margin-top:12px">Salin prompt</button><p class="hint" id="danbiCopyMessage" aria-live="polite"></p></div>
  </div>
 </section>
+
+<section class="section" id="video-studio">
+ <div class="heading"><span class="eyebrow">CINEMATIC DEVELOPMENT</span><h2>Studio <span class="gradient">Video AI</span></h2><p>Rancang arahan visual untuk adegan videomu.</p></div>
+ <div class="panel studio-box brain">
+  <label for="danbiVideoIdea">CERITAKAN ADEGAN VIDEOMU</label><textarea id="danbiVideoIdea" placeholder="Contoh: Seorang pria berjalan sendirian di jalan kota saat hujan malam..."></textarea>
+  <label for="danbiVideoStyle">GAYA VIDEO</label><select id="danbiVideoStyle"><option value="Video sinematik realistis">Sinematik realistis</option><option value="Video sangat realistis seperti film nyata">Sangat realistis</option><option value="Video fantasi epik">Fantasi epik</option><option value="Video animasi tiga dimensi">Animasi 3D</option><option value="Video bergaya anime">Anime</option></select>
+  <label for="danbiCamera">GERAKAN KAMERA</label><select id="danbiCamera"><option value="Kamera bergerak perlahan mendekati subjek">Mendekat perlahan</option><option value="Kamera mengikuti gerakan subjek">Mengikuti subjek</option><option value="Kamera bergerak menyamping dengan halus">Menyamping</option><option value="Kamera berputar mengelilingi subjek">Mengelilingi subjek</option><option value="Kamera diam dengan komposisi sinematik">Kamera diam</option></select>
+  <label for="danbiDuration">DURASI VIDEO</label><select id="danbiDuration"><option value="5 detik">5 detik</option><option value="10 detik">10 detik</option><option value="15 detik">15 detik</option><option value="30 detik">30 detik</option></select>
+  <button class="btn" id="videoCreate" type="button" style="width:100%;margin-top:20px">Buat prompt video ✦</button>
+  <div class="result" id="danbiVideoResultBox"><h3>HASIL PROMPT VIDEO</h3><textarea id="danbiVideoResult" readonly></textarea><button class="btn2" id="videoCopy" type="button" style="margin-top:12px">Salin prompt video</button><p class="hint" id="danbiVideoCopyMessage" aria-live="polite"></p></div>
+ </div>
+</section>
+
+<section class="about" id="about"><h2>Melampaui <span class="gradient">Imajinasi.</span></h2><p>DANBI AI STUDIO dikembangkan sebagai ruang kreatif terpadu. Tujuannya membantu kreator mengubah satu gagasan menjadi proyek yang terencana, konsisten, dan siap diteruskan ke berbagai alat AI.</p></section>
+<section class="music" id="music"><div class="heading"><span class="eyebrow">RUANG MUSIK</span><h2>DANBI <span class="gradient">Music Corner</span></h2><p>Dengarkan musik orisinal sambil menjelajahi DANBI.</p></div><audio controls preload="none"><source src="danbi-music.mpeg" type="audio/mpeg">Browser tidak mendukung pemutar audio.</audio></section>
+<footer><span>© 2026 DANBI AI STUDIO</span><span>WUJUDKAN IDE TANPA BATAS ✦</span></footer>
 
 <script>
-function danbiGenerate(){
- const idea=document.getElementById("danbiIdea").value.trim();
- const style=document.getElementById("danbiStyle").value;
-
- if(!idea){
-  alert("Silakan tuliskan ide gambarmu terlebih dahulu.");
-  return;
- }
-
- const prompt =
- style + ". " + idea +
- ". Komposisi profesional, pencahayaan sinematik, detail wajah alami, tekstur kulit realistis, detail objek tajam, kedalaman bidang, sudut kamera profesional, warna sinematik yang indah, bayangan dan pantulan cahaya alami, kualitas visual sangat tinggi.";
-
- document.getElementById("danbiResult").value=prompt;
- document.getElementById("danbiResultBox").style.display="block";
- document.getElementById("danbiCopyMessage").textContent="";
+"use strict";
+const el=id=>document.getElementById(id);
+function copyText(text,messageElement){
+ if(!text){messageElement.textContent="Tidak ada teks untuk disalin.";return;}
+ if(navigator.clipboard&&window.isSecureContext){
+  navigator.clipboard.writeText(text).then(()=>messageElement.textContent="Berhasil disalin.").catch(()=>fallbackCopy(text,messageElement));
+ }else fallbackCopy(text,messageElement);
 }
-
-function danbiCopy(){
- const result=document.getElementById("danbiResult");
- result.select();
- result.setSelectionRange(0,99999);
-
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(result.value).then(()=>{
-   document.getElementById("danbiCopyMessage").textContent="Prompt berhasil disalin!";
-  }).catch(()=>{
-   document.getElementById("danbiCopyMessage").textContent="Silakan salin prompt secara manual.";
-  });
- }else{
-  const copied=document.execCommand("copy");
-  document.getElementById("danbiCopyMessage").textContent=
-   copied ? "Prompt berhasil disalin!" : "Silakan salin prompt secara manual.";
- }
+function fallbackCopy(text,messageElement){
+ const field=document.createElement("textarea");field.value=text;field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();
+ let ok=false;try{ok=document.execCommand("copy")}catch(error){ok=false}field.remove();
+ messageElement.textContent=ok?"Berhasil disalin.":"Salin teks secara manual dari kotak hasil.";
 }
+el("brainCreate").addEventListener("click",()=>{
+ const idea=el("brainIdea").value.trim();if(!idea){alert("Tuliskan ide ceritamu terlebih dahulu.");el("brainIdea").focus();return;}
+ const output="DANBI CREATIVE BRAIN — RANGKA KONSEP AWAL\n\nIDE UTAMA\n"+idea+"\n\nARAH PENGEMBANGAN\n1. Kembangkan ide menjadi premis dan sinopsis.\n2. Tentukan tokoh utama, tujuan, konflik, dan perubahan karakter.\n3. Susun urutan adegan sesuai alur cerita.\n4. Tetapkan identitas visual dan konsistensi karakter.\n5. Rancang storyboard serta arahan kamera.\n6. Siapkan prompt gambar dan video untuk setiap adegan.\n7. Selaraskan musik dan efek suara dengan emosi cerita.\n\nSTATUS\nKerangka awal dibuat oleh templat lokal DANBI. Belum dianalisis atau dikembangkan oleh model AI.";
+ el("brainOutput").value=output;el("brainResult").style.display="block";
+});
+el("brainClear").addEventListener("click",()=>{el("brainIdea").value="";el("brainOutput").value="";el("brainResult").style.display="none";});
+el("brainCopy").addEventListener("click",()=>copyText(el("brainOutput").value,el("brainCopy").parentElement));
+el("imageCreate").addEventListener("click",()=>{
+ const idea=el("danbiIdea").value.trim();if(!idea){alert("Tuliskan ide gambarmu terlebih dahulu.");el("danbiIdea").focus();return;}
+ el("danbiResult").value=el("danbiStyle").value+". "+idea+". Komposisi profesional, pencahayaan sinematik, tekstur dan detail objek alami, kedalaman bidang, sudut kamera profesional, warna sinematik yang harmonis, bayangan dan pantulan cahaya alami, kualitas visual tinggi.";
+ el("danbiResultBox").style.display="block";el("danbiCopyMessage").textContent="";
+});
+el("imageCopy").addEventListener("click",()=>copyText(el("danbiResult").value,el("danbiCopyMessage")));
+el("videoCreate").addEventListener("click",()=>{
+ const idea=el("danbiVideoIdea").value.trim();if(!idea){alert("Tuliskan ide adegan videomu terlebih dahulu.");el("danbiVideoIdea").focus();return;}
+ el("danbiVideoResult").value=el("danbiVideoStyle").value+". "+idea+". "+el("danbiCamera").value+". Durasi "+el("danbiDuration").value+". Gerakan karakter dan objek alami dan konsisten, pencahayaan sinematik profesional, detail lingkungan terjaga, kedalaman ruang, komposisi kamera profesional, gerakan halus, bayangan alami, warna sinematik, kualitas visual tinggi.";
+ el("danbiVideoResultBox").style.display="block";el("danbiVideoCopyMessage").textContent="";
+});
+el("videoCopy").addEventListener("click",()=>copyText(el("danbiVideoResult").value,el("danbiVideoCopyMessage")));
 </script>
-<section class="about" id="about">
- <h2>Beyond <span class="gradient">Imagination.</span></h2>
- <p>DANBI AI STUDIO is a creative universe designed to turn imagination into visual experiences. Imagine it. Create it. Bring it to life.</p>
-</section>
-
-<section class="music" id="music">
- <div class="heading">
-  <small>THE SOUND OF CREATIVITY</small>
-  <h2>DANBI <span class="gradient">Music Corner</span></h2>
-  <p>Enjoy your original music while exploring DANBI.</p>
- </div>
- <audio controls preload="none">
-  <source src="danbi-music.mpeg" type="audio/mpeg">
-  Browser tidak mendukung audio.
- </audio>
-</section>
-
-<footer>
- <span>© 2026 DANBI AI STUDIO</span>
- <span>CREATE BEYOND IMAGINATION ✦</span>
-</footer>
 </body>
 </html>
