@@ -3,460 +3,252 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DANBI AI STUDIO | Create Beyond Imagination</title>
+<title>DANBI AI STUDIO</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-
-:root {
-  --navy: #070b1b;
-  --blue: #238bff;
-  --purple: #8b5cf6;
-  --white: #f5f7ff;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#050918;
+ color:#fff;
+ font-family:Arial,sans-serif;
+ overflow-x:hidden;
 }
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-2;
+ background:
+ radial-gradient(ellipse at 15% 20%,#173e7950,transparent 42%),
+ radial-gradient(ellipse at 85% 40%,#542b8750,transparent 42%),
+ linear-gradient(135deg,#050918,#0b1530 55%,#100b26);
 }
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--navy);
-  color: var(--white);
-  font-family: 'Inter', Arial, sans-serif;
-  overflow-x: hidden;
+nav{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:18px 7%;
+ border-bottom:1px solid #739aff30;
+ background:#070d20e8;
+ position:sticky;top:0;z-index:10;
+ backdrop-filter:blur(18px);
 }
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 15% 15%, #173c8050, transparent 40%),
-    radial-gradient(ellipse at 85% 45%, #572a8c30, transparent 38%),
-    radial-gradient(ellipse at 50% 100%, #073e7850, transparent 45%);
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{
+ width:58px;height:58px;object-fit:contain;
+ border-radius:10px;
+ filter:drop-shadow(0 0 12px #398cff80);
 }
-
-nav {
-  width: 100%;
-  padding: 18px 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #ffffff12;
-  background: #080d20d9;
-  backdrop-filter: blur(18px);
-  position: sticky;
-  top: 0;
-  z-index: 10;
+.brand h2{font-size:19px;letter-spacing:3px}
+.brand small{
+ display:block;color:#65baff;font-size:10px;
+ letter-spacing:4px;margin-top:5px
 }
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+nav a{color:#c8d8ff;text-decoration:none;font-size:13px}
+.navlinks{display:flex;gap:25px}
+.hero{
+ min-height:680px;
+ padding:70px 8%;
+ display:grid;grid-template-columns:1.1fr .9fr;
+ align-items:center;gap:30px;
+ position:relative;
 }
-
-.brand img {
-  width: 54px;
-  height: 54px;
-  object-fit: contain;
-  border-radius: 10px;
+.hero-text{position:relative;z-index:2}
+.tag{
+ color:#85c8ff;letter-spacing:4px;font-size:11px;
+ border:1px solid #4e9dff60;
+ padding:10px 15px;border-radius:30px;
+ display:inline-block;margin-bottom:28px;
 }
-
-.brand-name {
-  font-weight: 900;
-  letter-spacing: 2px;
-  font-size: 18px;
+.hero h1{
+ font-size:clamp(42px,6vw,76px);
+ line-height:1.08;letter-spacing:-3px;
+ margin-bottom:22px;
 }
-
-.brand-name span {
-  display: block;
-  color: #52a9ff;
-  font-size: 10px;
-  letter-spacing: 4px;
-  margin-top: 4px;
+.gradient{
+ background:linear-gradient(100deg,#65caff,#8a91ff,#d5a5ff);
+ -webkit-background-clip:text;
+ background-clip:text;color:transparent;
 }
-
-.nav-links {
-  display: flex;
-  gap: 28px;
+.hero p{color:#b1c1df;line-height:1.9;max-width:510px}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{
+ display:inline-block;padding:14px 23px;border-radius:9px;
+ text-decoration:none;font-size:13px;font-weight:bold;
+ color:white;background:linear-gradient(110deg,#187fe9,#8150e8);
+ box-shadow:0 0 28px #287eff55;
 }
-
-.nav-links a {
-  color: #b9c5e3;
-  text-decoration: none;
-  font-size: 13px;
-  transition: .3s;
+.btn2{
+ padding:14px 23px;border:1px solid #7086b7;
+ border-radius:9px;color:white;text-decoration:none;font-size:13px;
 }
-
-.nav-links a:hover { color: #65b8ff; }
-
-.nav-button, .primary-button {
-  text-decoration: none;
-  color: white;
-  background: linear-gradient(110deg, #1978ed, #7950e8);
-  padding: 13px 22px;
-  border-radius: 9px;
-  font-size: 13px;
-  font-weight: 700;
-  box-shadow: 0 0 25px #287bff40;
-  transition: .3s;
+.hero-art{
+ display:flex;justify-content:center;align-items:center;
+ position:relative;min-height:420px;
 }
-
-.nav-button:hover, .primary-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 0 32px #398aff85;
+.orbit{
+ width:340px;height:340px;border-radius:50%;
+ border:1px solid #56aaff55;
+ position:absolute;
+ box-shadow:0 0 55px #277dff30,inset 0 0 55px #7952d525;
+ animation:spin 22s linear infinite;
 }
-
-.hero {
-  min-height: 680px;
-  padding: 100px 8% 90px;
-  display: flex;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
+.orbit:before{
+ content:"";position:absolute;inset:25px;
+ border:1px solid #b07aff60;border-radius:50%;
+ transform:rotateX(65deg) rotateY(20deg) scale(1.25);
 }
-
-.hero-content {
-  max-width: 750px;
-  position: relative;
-  z-index: 2;
+.orbit:after{
+ content:"";position:absolute;inset:55px;
+ border:1px solid #64baff55;border-radius:50%;
+ transform:rotateX(65deg) rotateY(-25deg) scale(1.4);
 }
-
-.eyebrow {
-  display: inline-block;
-  border: 1px solid #448eff70;
-  background: #1b4a8b30;
-  padding: 9px 15px;
-  border-radius: 30px;
-  color: #86c5ff;
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-bottom: 28px;
+@keyframes spin{to{transform:rotate(360deg)}}
+.logo-large{
+ width:min(340px,85%);
+ position:relative;z-index:2;
+ border-radius:20px;
+ filter:drop-shadow(0 0 35px #398bff75);
+ animation:glow 4s ease-in-out infinite;
 }
-
-.hero h1 {
-  font-size: clamp(45px, 7vw, 82px);
-  line-height: 1.06;
-  font-weight: 900;
-  letter-spacing: -4px;
-  margin-bottom: 25px;
+@keyframes glow{
+ 0%,100%{filter:drop-shadow(0 0 22px #398bff65)}
+ 50%{filter:drop-shadow(0 0 45px #9364ff90)}
 }
-
-.gradient-text {
-  background: linear-gradient(100deg, #56b8ff, #a28aff, #e0a6ff);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.section{padding:85px 8%}
+.heading{text-align:center;margin-bottom:45px}
+.heading small{color:#72baff;letter-spacing:4px;font-size:11px}
+.heading h2{font-size:36px;margin:15px 0}
+.heading p{color:#aebbd6;line-height:1.7}
+.cards{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
 }
-
-.hero p {
-  color: #aebbd8;
-  line-height: 1.9;
-  font-size: 16px;
-  max-width: 550px;
+.card{
+ padding:32px 26px;min-height:255px;
+ border:1px solid #668eff35;border-radius:17px;
+ background:linear-gradient(145deg,#172b4bc9,#11132cdd);
+ transition:.3s;
+ box-shadow:inset 0 1px #ffffff12;
 }
-
-.hero-actions {
-  display: flex;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin-top: 35px;
+.card:hover{
+ transform:translateY(-8px);
+ border-color:#6cafff;
+ box-shadow:0 15px 45px #246dca30;
 }
-
-.secondary-button {
-  text-decoration: none;
-  border: 1px solid #52658d;
-  padding: 13px 22px;
-  border-radius: 9px;
-  color: white;
-  font-size: 13px;
-  transition: .3s;
+.icon{
+ font-size:28px;margin-bottom:25px;
+ color:#8dcaff;text-shadow:0 0 20px #398bff;
 }
-
-.secondary-button:hover {
-  background: #ffffff12;
-  border-color: #66b5ff;
+.card h3{margin-bottom:14px;font-size:20px}
+.card p{color:#aebbd6;line-height:1.8;font-size:13px}
+.about{
+ text-align:center;padding:75px 10%;
+ background:linear-gradient(100deg,#10284c99,#24144099);
+ border-top:1px solid #ffffff15;
+ border-bottom:1px solid #ffffff15;
 }
-
-.hero-orb {
-  position: absolute;
-  width: 390px;
-  height: 390px;
-  right: 10%;
-  top: 20%;
-  border-radius: 50%;
-  background: radial-gradient(circle, #388dff55, #7549d522 45%, transparent 70%);
-  filter: blur(12px);
-  animation: float 6s ease-in-out infinite;
+.about h2{font-size:32px;margin-bottom:20px}
+.about p{max-width:680px;margin:auto;color:#b6c4df;line-height:1.9}
+.music{text-align:center;padding:70px 20px}
+.music p{color:#aebbd6;margin:12px 0 25px}
+audio{width:min(420px,95%)}
+footer{
+ padding:28px 8%;display:flex;justify-content:space-between;
+ flex-wrap:wrap;gap:15px;color:#8496bd;
+ font-size:11px;border-top:1px solid #ffffff18;
 }
-
-.hero-orb::after {
-  content: "D";
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: 260px;
-  font-weight: 900;
-  color: #8dc5ff20;
-  text-shadow: 0 0 70px #378dff80;
+@media(max-width:800px){
+ .hero{grid-template-columns:1fr;text-align:center;padding-top:65px}
+ .hero p{margin:auto}
+ .actions{justify-content:center}
+ .hero-art{min-height:350px}
+ .orbit{width:280px;height:280px}
+ .cards{grid-template-columns:1fr}
+ .navlinks{display:none}
+ .hero h1{letter-spacing:-2px}
 }
-
-@keyframes float {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-22px); }
-}
-
-.section {
-  padding: 85px 8%;
-}
-
-.section-heading {
-  text-align: center;
-  margin-bottom: 45px;
-}
-
-.section-heading small {
-  color: #65b8ff;
-  letter-spacing: 3px;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.section-heading h2 {
-  font-size: clamp(28px, 4vw, 43px);
-  margin: 15px 0;
-}
-
-.section-heading p {
-  color: #9eaccb;
-  line-height: 1.7;
-}
-
-.studio-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
-
-.studio-card {
-  position: relative;
-  padding: 32px 27px;
-  min-height: 265px;
-  border: 1px solid #ffffff18;
-  border-radius: 18px;
-  background: linear-gradient(145deg, #172448d9, #10152b);
-  overflow: hidden;
-  transition: .35s;
-}
-
-.studio-card:hover {
-  transform: translateY(-8px);
-  border-color: #478fff;
-  box-shadow: 0 15px 45px #1469d52b;
-}
-
-.studio-icon {
-  width: 55px;
-  height: 55px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  font-size: 26px;
-  background: linear-gradient(135deg, #267eea, #8050e8);
-  margin-bottom: 27px;
-  box-shadow: 0 0 25px #397bff45;
-}
-
-.studio-card h3 {
-  font-size: 20px;
-  margin-bottom: 13px;
-}
-
-.studio-card p {
-  color: #aab7d3;
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.card-link {
-  display: inline-block;
-  margin-top: 22px;
-  color: #70baff;
-  text-decoration: none;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.about {
-  padding: 65px 8%;
-  text-align: center;
-  border-top: 1px solid #ffffff12;
-  border-bottom: 1px solid #ffffff12;
-  background: linear-gradient(100deg, #10254b70, #25164b70);
-}
-
-.about h2 {
-  font-size: 30px;
-  margin-bottom: 18px;
-}
-
-.about p {
-  color: #b2bfdc;
-  line-height: 1.9;
-  max-width: 650px;
-  margin: auto;
-}
-
-.music {
-  text-align: center;
-  padding: 65px 20px;
-}
-
-.music p {
-  color: #aab7d3;
-  margin: 12px 0 20px;
-}
-
-audio {
-  width: min(420px, 100%);
-}
-
-footer {
-  padding: 30px 8%;
-  border-top: 1px solid #ffffff15;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 15px;
-  color: #8392b4;
-  font-size: 11px;
-}
-
-@media(max-width: 800px) {
-  .nav-links { display: none; }
-  .hero { min-height: 590px; padding-top: 90px; }
-  .hero-orb { right: -160px; opacity: .5; }
-  .studio-grid { grid-template-columns: 1fr; }
-  .hero h1 { letter-spacing: -2px; }
-}
-
 </style>
 </head>
 
 <body>
-
 <nav>
-  <div class="brand">
-    <img src="danbi-logo.jpeg" alt="DANBI Logo">
-    <div class="brand-name">
-      DANBI
-      <span>AI STUDIO</span>
-    </div>
-  </div>
-
-  <div class="nav-links">
-    <a href="#home">Home</a>
-    <a href="#studio">Studio</a>
-    <a href="#about">About</a>
-    <a href="#music">Music</a>
-  </div>
-
-  <a class="nav-button" href="#studio">Explore Studio ↗</a>
+ <div class="brand">
+  <img src="danbi-logo.jpeg" alt="DANBI">
+  <div><h2>DANBI</h2><small>AI STUDIO</small></div>
+ </div>
+ <div class="navlinks">
+  <a href="#home">Home</a>
+  <a href="#studio">Studio</a>
+  <a href="#about">About</a>
+  <a href="#music">Music</a>
+ </div>
+ <a class="btn" href="#studio">Explore ↗</a>
 </nav>
 
-<main>
 <section class="hero" id="home">
-  <div class="hero-orb"></div>
-
-  <div class="hero-content">
-    <div class="eyebrow">✦ THE FUTURE OF CREATIVITY</div>
-
-    <h1>
-      Create Beyond<br>
-      <span class="gradient-text">Imagination.</span>
-    </h1>
-
-    <p>
-      Welcome to DANBI AI STUDIO. A creative universe where
-      imagination meets artificial intelligence. Create images,
-      cinematic videos, and extraordinary visual stories.
-    </p>
-
-    <div class="hero-actions">
-      <a class="primary-button" href="#studio">Explore Studio →</a>
-      <a class="secondary-button" href="#about">Discover DANBI</a>
-    </div>
+ <div class="hero-text">
+  <span class="tag">✦ THE CREATIVE AI UNIVERSE</span>
+  <h1>Create Beyond<br><span class="gradient">Imagination.</span></h1>
+  <p>
+   Welcome to DANBI AI STUDIO. Where imagination,
+   technology and creativity become extraordinary
+   visual experiences.
+  </p>
+  <div class="actions">
+   <a class="btn" href="#studio">Explore Studio →</a>
+   <a class="btn2" href="#about">Discover DANBI</a>
   </div>
+ </div>
+ <div class="hero-art">
+  <div class="orbit"></div>
+  <img class="logo-large" src="danbi-logo.jpeg" alt="DANBI AI STUDIO Logo">
+ </div>
 </section>
 
 <section class="section" id="studio">
-  <div class="section-heading">
-    <small>YOUR CREATIVE SPACE</small>
-    <h2>Explore The <span class="gradient-text">Studio</span></h2>
-    <p>Everything you need to transform ideas into visual creations.</p>
+ <div class="heading">
+  <small>YOUR CREATIVE DESTINATION</small>
+  <h2>Explore <span class="gradient">DANBI Studio</span></h2>
+  <p>One universe. Endless creative possibilities.</p>
+ </div>
+ <div class="cards">
+  <div class="card">
+   <div class="icon">✧</div>
+   <h3>AI Image Studio</h3>
+   <p>Create stunning visual concepts and transform your ideas into extraordinary AI images.</p>
   </div>
-
-  <div class="studio-grid">
-
-    <div class="studio-card">
-      <div class="studio-icon">✧</div>
-      <h3>AI Image Studio</h3>
-      <p>Transform your imagination into stunning images with creative AI prompts and visual concepts.</p>
-      <a class="card-link" href="#about">DISCOVER MORE ↗</a>
-    </div>
-
-    <div class="studio-card">
-      <div class="studio-icon">▶</div>
-      <h3>AI Video Studio</h3>
-      <p>Bring your imagination to life through cinematic storytelling and AI-powered video concepts.</p>
-      <a class="card-link" href="#about">DISCOVER MORE ↗</a>
-    </div>
-
-    <div class="studio-card">
-      <div class="studio-icon">▦</div>
-      <h3>Creative Storyboard</h3>
-      <p>Build scenes, organize visual sequences, and turn stories into cinematic experiences.</p>
-      <a class="card-link" href="#about">DISCOVER MORE ↗</a>
-    </div>
-
+  <div class="card">
+   <div class="icon">▶</div>
+   <h3>AI Video Studio</h3>
+   <p>Bring imagination to life with cinematic video concepts and visual storytelling.</p>
   </div>
+  <div class="card">
+   <div class="icon">▦</div>
+   <h3>Creative Storyboard</h3>
+   <p>Build scenes, plan your shots and create powerful visual narratives.</p>
+  </div>
+ </div>
 </section>
 
 <section class="about" id="about">
-  <h2>More Than Just <span class="gradient-text">Technology.</span></h2>
-  <p>
-    DANBI AI STUDIO is a creative space built to help everyone
-    explore the limitless possibilities of artificial intelligence.
-    Imagine it. Create it. Bring it to life.
-  </p>
+ <h2>Beyond <span class="gradient">Imagination.</span></h2>
+ <p>DANBI AI STUDIO is a creative universe designed to turn imagination into visual experiences. Imagine it. Create it. Bring it to life.</p>
 </section>
 
 <section class="music" id="music">
-  <div class="section-heading">
-    <small>YOUR SOUND EXPERIENCE</small>
-    <h2>DANBI <span class="gradient-text">Music Corner</span></h2>
-    <p>Enjoy music while exploring your creative universe.</p>
-  </div>
-
-  <audio controls preload="none">
-    <source src="danbi-music.mpeg" type="audio/mpeg">
-    Browser kamu tidak mendukung pemutar musik.
-  </audio>
+ <div class="heading">
+  <small>THE SOUND OF CREATIVITY</small>
+  <h2>DANBI <span class="gradient">Music Corner</span></h2>
+  <p>Enjoy your original music while exploring DANBI.</p>
+ </div>
+ <audio controls preload="none">
+  <source src="danbi-music.mpeg" type="audio/mpeg">
+  Browser tidak mendukung audio.
+ </audio>
 </section>
-</main>
 
 <footer>
-  <span>© 2026 DANBI AI STUDIO</span>
-  <span>CREATE BEYOND IMAGINATION ✦</span>
+ <span>© 2026 DANBI AI STUDIO</span>
+ <span>CREATE BEYOND IMAGINATION ✦</span>
 </footer>
-
 </body>
 </html>
